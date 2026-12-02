@@ -151,10 +151,10 @@
             { id: 7,  category: "nepure", name: "컬러: 프리미엄 비말 대형(80매)", stock: 0, layerSize: 8 },
             { id: 15, category: "nepure", name: "컬러: 네퓨어 흰색 대형(60매)", stock: 0, layerSize: 8 },
 
-            { id: 16, category: "ato", name: "컬러: 아토 흰색 대형(60매)", stock: 0, layerSize: 16, quickAdd: 8 },
-            { id: 17, category: "ato", name: "컬러: 아토 검정색 대형(60매)", stock: 0, layerSize: 16, quickAdd: 8 },
-            { id: 18, category: "ato", name: "컬러: 아토 연한황색 대형(60매)", stock: 0, layerSize: 16, quickAdd: 16 },
-            { id: 19, category: "ato", name: "컬러: 아토 진한회색 대형(60매)", stock: 0, layerSize: 16, quickAdd: 16 },
+            { id: 16, category: "ato", name: "컬러: 아토 흰색 대형(60매)", stock: 0, layerSize: 16, atoBulk: 8 },
+            { id: 17, category: "ato", name: "컬러: 아토 검정색 대형(60매)", stock: 0, layerSize: 16, atoBulk: 8 },
+            { id: 18, category: "ato", name: "컬러: 아토 연한황색 대형(60매)", stock: 0, layerSize: 16, atoBulk: 16 },
+            { id: 19, category: "ato", name: "컬러: 아토 진한회색 대형(60매)", stock: 0, layerSize: 16, atoBulk: 16 },
 
             { id: 20, category: "dust", name: "M8000", stock: 0, layerSize: 12 },
             { id: 21, category: "dust", name: "M8000카본", stock: 0, layerSize: 12 },
@@ -171,13 +171,13 @@
         let savedItems = JSON.parse(localStorage.getItem('mask_inventory_v14'));
         let items = savedItems || initialData;
         
-        // 저장된 데이터가 있어도 줄(층) 단위 및 빠른 추가 단위는 항상 코드의 최신 값으로 맞춤 (재고 수량은 유지)
         if (savedItems) {
             items.forEach(item => {
                 const init = initialData.find(i => i.id === item.id);
                 if (init) {
                     item.layerSize = init.layerSize;
                     if (init.quickAdd !== undefined) item.quickAdd = init.quickAdd;
+                    if (init.atoBulk !== undefined) item.atoBulk = init.atoBulk;
                 }
             });
         }
@@ -321,11 +321,11 @@
                         </div>
                     `;
                 } else if (item.category === 'ato') {
-                    const quickAdd = item.quickAdd || 1;
+                    const atoBulk = item.atoBulk || 8;
                     controlsHtml = `
                         <div class="btn-row">
-                            <button class="action-btn btn-add" onclick="changeStock(${item.id}, 4)">+4개</button>
-                            <button class="action-btn btn-add" onclick="changeStock(${item.id}, ${quickAdd})">+${quickAdd}개</button>
+                            <button class="action-btn btn-add" onclick="changeStock(${item.id}, ${atoBulk})">+${atoBulk}개</button>
+                            <button class="action-btn btn-add" onclick="changeStock(${item.id}, 1)">+1개</button>
                             <button class="action-btn btn-sub" onclick="changeStock(${item.id}, -1)">-1개</button>
                         </div>
                         <div class="input-row">
