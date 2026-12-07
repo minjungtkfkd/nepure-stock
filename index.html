@@ -165,13 +165,16 @@
             { id: 25, category: "grade12", name: "530", stock: 0, layerSize: 12 },
             { id: 26, category: "grade12", name: "8301", stock: 0, layerSize: 12 },
             { id: 27, category: "grade12", name: "N7000B", stock: 0, layerSize: 12 },
-            { id: 28, category: "grade12", name: "N7101C", stock: 0, layerSize: 12 }
+            { id: 28, category: "grade12", name: "N7101C", stock: 0, layerSize: 12 },
+            { id: 29, category: "grade12", name: "X150(30매)", stock: 0, layerSize: 12 },
+            { id: 30, category: "grade12", name: "X100(50매)", stock: 0, layerSize: 12 }
         ];
 
         let savedItems = JSON.parse(localStorage.getItem('mask_inventory_v14'));
         let items = savedItems || initialData;
         
         if (savedItems) {
+            // 기존 저장된 항목의 설정값 동기화
             items.forEach(item => {
                 const init = initialData.find(i => i.id === item.id);
                 if (init) {
@@ -180,6 +183,15 @@
                     if (init.atoBulk !== undefined) item.atoBulk = init.atoBulk;
                 }
             });
+
+            // 새로 추가된 품목(예: X150(30매), X100(50매))이 있으면 저장 목록에 반영
+            initialData.forEach(init => {
+                const exists = items.some(i => i.id === init.id);
+                if (!exists) {
+                    items.push({ ...init });
+                }
+            });
+            saveData();
         }
 
         let currentCategory = 'p60';
